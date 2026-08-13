@@ -1,0 +1,6 @@
+#!/bin/bash
+
+echo "Thank you for using Task List Manager."
+echo "Goodbye!"
+
+return 1

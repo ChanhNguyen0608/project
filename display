@@ -1,0 +1,15 @@
+#!/bin/bash
+
+if [ ! -s tasks.txt ]; then
+    echo "No tasks saved."
+    exit
+fi
+
+echo "=========================================================="
+printf "%-5s %-25s %-15s %-15s\n" "ID" "TASK" "CREATED" "DUE"
+echo "=========================================================="
+
+while IFS="|" read -r ID TASK CREATED DUE
+do
+    printf "%-5s %-25s %-15s %-15s\n" "$ID" "$TASK" "$CREATED" "$DUE"
+done < tasks.txt

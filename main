@@ -1,0 +1,35 @@
+#!/bin/bash
+
+while true
+do
+    echo "=========================="
+    echo "     TASK LIST MANAGER"
+    echo "=========================="
+    echo "1. Display tasks"
+    echo "2. Write task"
+    echo "3. Delete task"
+    echo "4. Quit"
+    echo "=========================="
+
+    read -p "Enter choice: " choice
+
+    case $choice in
+        1)
+            ./display
+            ;;
+        2)
+            ./write
+            ;;
+        3)
+            ./delete
+            ;;
+        4)  source ./quit
+    if [ $? -eq 1 ]; then
+        exit 0
+    fi
+    ;;
+        *)
+            echo "Invalid choice"
+            ;;
+    esac
+done

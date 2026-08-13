@@ -1,0 +1,19 @@
+#!/bin/bash
+
+TASK_FILE="$HOME/project/tasks.txt"
+TODAY=$(date +"%Y-%m-%d")
+USER_EMAIL="$USER"
+
+while IFS="|" read -r ID TASK CREATED DUE
+do
+    if [ "$DUE" = "$TODAY" ]; then
+
+        SUBJECT="Task Due Today"
+        MESSAGE="Task ID: $ID
+Task: $TASK
+Due date: $DUE"
+
+        echo "$MESSAGE" | mail -s "$SUBJECT" "$USER_EMAIL"
+
+    fi
+done < "$TASK_FILE"

@@ -1,0 +1,22 @@
+#!/bin/bash
+
+touch tasks.txt
+
+read -p "Enter task: " TASK
+
+echo "Enter due date:"
+read -p "YYYY-MM-DD: " DUE
+
+CREATED=$(date +"%Y-%m-%d")
+
+if [ -s tasks.txt ]; then
+    LAST_ID=$(cut -d"|" -f1 tasks.txt | sort -n | tail -1)
+    ID=$((LAST_ID + 1))
+else
+    ID=1
+fi
+
+echo "$ID|$TASK|$CREATED|$DUE" >> tasks.txt
+
+echo "Task saved."
+echo "Task ID: $ID"
