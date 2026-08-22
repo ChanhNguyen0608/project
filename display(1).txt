@@ -1,0 +1,42 @@
+#!/bin/bash
+
+if [ ! -s tasks.txt ]; then
+    echo "No tasks saved."
+    exit
+fi
+
+echo "Sort tasks by:"
+echo "1. Made date"
+echo "2. Due date"
+read -p "Choose an option (1 or 2): " SORT_OPTION
+
+case "$SORT_OPTION" in
+    1)
+        SORT_FIELD=4
+        SORT_LABEL="made date"
+        ;;
+    2)
+        SORT_FIELD=5
+        SORT_LABEL="due date"
+        ;;
+    *)
+        echo "Invalid option."
+        exit 1
+        ;;
+esac
+
+echo
+echo "Tasks sorted by $SORT_LABEL:"
+echo "============================================================================================================"
+printf "%-5s %-25s %-35s %-15s %-15s\n" "ID" "TASK" "DESCRIPTION" "MADE DATE" "DUE DATE"
+echo "============================================================================================================"
+
+# Normalize old 4-field records and new 5-field records, then sort.
+awk -F"|" 'BEGIN { OFS="|" }
+    NF >= 5 { print $1, $2, $3, $4, $5 }
+    NF == 4 { print $1, $2, "", $3, $4 }
+' tasks.txt | sort -t"|" -k${SORT_FIELD},${SORT_FIELD} -k1,1n |
+while IFS="|" read -r ID TASK DESCRIPTION CREATED DUE
+do
+    printf "%-5s %-25s %-35s %-15s %-15s\n" "$ID" "$TASK" "$DESCRIPTION" "$CREATED" "$DUE"
+done
